@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmo &amp; Wanda · Familia Díaz Altamirano</title>
+  <style>
+    /* IBM Carbon tokens (gray-10, gray-100, blue-60, purple-60, magenta-40, yellow-30) */
+    :root {
+      --gray-10: #f4f4f4;
+      --gray-00: #ffffff;
+      --gray-100: #161616;
+      --gray-70: #525252;
+      --gray-20: #e0e0e0;
+      --blue-60: #0f62fe;
+      --blue-70: #0043ce;
+      --purple-60: #8a3ffc;
+      --purple-70: #6929c4;
+      --magenta-40: #ff7eb6;
+      --yellow-30: #f1c21b;
+      --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--gray-10);
+      color: var(--gray-100);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--gray-100);
+      color: var(--gray-00);
+      padding: 16px 32px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .accent { color: var(--magenta-40); }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.32px;
+      text-transform: uppercase;
+      color: var(--purple-60);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 300;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--gray-70);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      line-height: 1.5;
+    }
+
+    /* Fairy cards (Cosmo y Wanda, versión caricatura) */
+    .fairies {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+    .fairy {
+      background: var(--gray-00);
+      border-top: 4px solid #24a148;
+      padding: 20px;
+      text-align: left;
+    }
+    .fairy.wanda { border-top-color: #d02670; }
+    .fairy h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 8px 0 4px;
+    }
+    .fairy p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray-70);
+      line-height: 1.4;
+    }
+    .fairy svg { width: 40px; height: 40px; }
+
+    /* Stage with curtain */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      background: var(--gray-00);
+      border: 1px solid var(--gray-20);
+      overflow: hidden;
+    }
+    .stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--purple-70) 0px,
+        var(--purple-70) 36px,
+        var(--purple-60) 36px,
+        var(--purple-60) 72px
+      );
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+      transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .curtain.left  { left: 0; }
+    .curtain.right { right: 0; }
+    .curtain::before {
+      /* barra superior de la cortina */
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 14px;
+      background: var(--yellow-30);
+    }
+
+    .stage.open .curtain.left  { transform: translateX(-101%); }
+    .stage.open .curtain.right { transform: translateX(101%); }
+
+    .caption {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--gray-70);
+      min-height: 22px;
+    }
+
+    .actions {
+      margin-top: 32px;
+    }
+
+    /* Carbon primary button */
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      letter-spacing: 0.16px;
+      background: var(--blue-60);
+      color: var(--gray-00);
+      border: none;
+      padding: 16px 63px 16px 16px;
+      min-height: 48px;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      transition: background 0.11s;
+    }
+    .btn::after {
+      content: "✨";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .btn:hover { background: var(--blue-70); }
+    .btn:focus-visible { outline: 2px solid var(--gray-100); outline-offset: 2px; }
+
+    footer {
+      margin-top: 64px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-70);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      .fairies { grid-template-columns: 1fr; }
+      header { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span>Familia Díaz Altamirano</span>
+  </header>
+
+  <main>
+    <p class="eyebrow">Padrinos mágicos</p>
+    <h1>Cosmo y Wanda</h1>
+    <p class="lead">
+      Cosmo y Wanda son los padrinos mágicos de la familia Díaz Altamirano.
+      Cuando estés listo, descubre a los verdaderos Cosmo y Wanda.
+    </p>
+
+    <section class="fairies" aria-label="Los padrinos">
+      <article class="fairy">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <polygon points="20,2 24,15 38,15 27,23 31,37 20,29 9,37 13,23 2,15 16,15" fill="#24a148"/>
+        </svg>
+        <h2>Cosmo</h2>
+        <p>Padrino mágico con varita de estrella. Siempre cumple deseos… a su manera.</p>
+      </article>
+      <article class="fairy wanda">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <polygon points="20,2 24,15 38,15 27,23 31,37 20,29 9,37 13,23 2,15 16,15" fill="#d02670"/>
+        </svg>
+        <h2>Wanda</h2>
+        <p>Madrina mágica de sonrisa rápida. Nunca deja un deseo a medias.</p>
+      </article>
+    </section>
+
+    <div class="stage" id="stage">
+      <img src="P1000225.jpeg" alt="Cosmo y Wanda, los perros, descansando en sillas de madera">
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+    </div>
+
+    <p class="caption" id="caption">La cortina está cerrada. Los verdaderos padrinos esperan.</p>
+
+    <div class="actions">
+      <button class="btn" id="toggle" type="button" aria-expanded="false" aria-controls="stage">
+        Descorrer la cortina
+      </button>
+    </div>
+
+    <footer>hecho con magia · sin varita, con perros</footer>
+  </main>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('stage');
+      var btn = document.getElementById('toggle');
+      var caption = document.getElementById('caption');
+
+      btn.addEventListener('click', function () {
+        var isOpen = stage.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.firstChild.nodeValue = isOpen ? 'Cerrar la cortina ' : 'Descorrer la cortina ';
+        caption.textContent = isOpen
+          ? 'Ahí están: los verdaderos Cosmo y Wanda.'
+          : 'La cortina está cerrada. Los verdaderos padrinos esperan.';
+      });
+    })();
+  </script>
+
+</body>
+</html>
